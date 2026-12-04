@@ -146,21 +146,37 @@ public final class DeviceUtils {
     }
 
     public static boolean isTv(final Context context) {
+        final Context resolvedContext = context != null ? context : App.getInstance();
+        final String tvModeSetting = PreferenceManager.getDefaultSharedPreferences(resolvedContext)
+                .getString(resolvedContext.getString(R.string.tv_interface_mode_key), "");
+
+        if (tvModeSetting.equals(resolvedContext.getString(R.string.tv_interface_mode_on_key))) {
+            return true;
+        } else if (tvModeSetting.equals(
+                resolvedContext.getString(R.string.tv_interface_mode_off_key))) {
+            return false;
+        }
+
+        return isTvHardware(resolvedContext);
+    }
+
+    public static boolean isTvHardware(final Context context) {
         if (isTV != null) {
             return isTV;
         }
 
+        final Context resolvedContext = context != null ? context : App.getInstance();
         final PackageManager pm = App.getInstance().getPackageManager();
 
         // from doc: https://developer.android.com/training/tv/start/hardware.html#runtime-check
-        boolean isTv = ContextCompat.getSystemService(context, UiModeManager.class)
+        boolean isTv = ContextCompat.getSystemService(resolvedContext, UiModeManager.class)
                 .getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION
                 || isFireTv()
                 || pm.hasSystemFeature(PackageManager.FEATURE_LEANBACK);
 
         // from https://stackoverflow.com/a/58932366
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            final boolean isBatteryAbsent = context.getSystemService(BatteryManager.class)
+            final boolean isBatteryAbsent = resolvedContext.getSystemService(BatteryManager.class)
                     .getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) == 0;
             isTv = isTv || (isBatteryAbsent
                     && !pm.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN)

@@ -48,6 +48,14 @@ class AppearanceSettingsViewModel(
             )
         )
 
+    val tvInterfaceMode: StateFlow<String>
+        field = MutableStateFlow(
+            settings.getString(
+                AppearancePreferences.KEY_TV_INTERFACE_MODE,
+                AppearancePreferences.DEFAULT_TV_INTERFACE_MODE
+            )
+        )
+
     val listViewMode: StateFlow<String>
         field = MutableStateFlow(
             settings.getString(
@@ -84,6 +92,11 @@ class AppearanceSettingsViewModel(
     fun setTabletMode(value: String) {
         settings.putString(AppearancePreferences.KEY_TABLET_MODE, value)
         tabletMode.value = value
+    }
+
+    fun setTvInterfaceMode(value: String) {
+        settings.putString(AppearancePreferences.KEY_TV_INTERFACE_MODE, value)
+        tvInterfaceMode.value = value
     }
 
     fun setListViewMode(value: String) {

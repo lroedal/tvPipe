@@ -83,6 +83,7 @@ import org.schabi.newpipe.player.helper.PlayerHolder;
 import org.schabi.newpipe.player.playqueue.PlayQueue;
 import org.schabi.newpipe.settings.UpdateSettingsFragment;
 import org.schabi.newpipe.settings.migration.MigrationManager;
+import org.schabi.newpipe.tv.TvMainActivity;
 import org.schabi.newpipe.util.Constants;
 import org.schabi.newpipe.util.DeviceUtils;
 import org.schabi.newpipe.util.KioskTranslator;
@@ -163,6 +164,18 @@ public class MainActivity extends AppCompatActivity {
         }
 
         super.onCreate(savedInstanceState);
+
+        final Intent launchIntent = getIntent();
+        final boolean skipTvRedirect = launchIntent != null
+                && launchIntent.getBooleanExtra(TvMainActivity.EXTRA_SKIP_TV_REDIRECT, false);
+        final boolean isMainLaunch = launchIntent != null
+                && Intent.ACTION_MAIN.equals(launchIntent.getAction());
+        if (!skipTvRedirect && isMainLaunch && DeviceUtils.isTv(this)) {
+            startActivity(new Intent(this, TvMainActivity.class));
+            finish();
+            return;
+        }
+
         sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this);
         sharedPrefEditor = sharedPreferences.edit();
 

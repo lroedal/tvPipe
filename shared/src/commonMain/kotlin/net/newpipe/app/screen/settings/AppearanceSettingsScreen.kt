@@ -60,6 +60,7 @@ import newpipe.shared.generated.resources.show_hold_to_append_summary
 import newpipe.shared.generated.resources.show_hold_to_append_title
 import newpipe.shared.generated.resources.tablet_mode_title
 import newpipe.shared.generated.resources.theme_title
+import newpipe.shared.generated.resources.tv_interface_mode_title
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -74,6 +75,7 @@ fun AppearanceSettingsScreen(
     val nightTheme by viewModel.nightTheme.collectAsStateWithLifecycle()
     val holdToAppend by viewModel.holdToAppend.collectAsStateWithLifecycle()
     val tabletMode by viewModel.tabletMode.collectAsStateWithLifecycle()
+    val tvInterfaceMode by viewModel.tvInterfaceMode.collectAsStateWithLifecycle()
     val listViewMode by viewModel.listViewMode.collectAsStateWithLifecycle()
     val mainTabsPosition by viewModel.mainTabsPosition.collectAsStateWithLifecycle()
     val captionSettingsAvailable = remember { appearanceActions.isCaptionSettingsAvailable() }
@@ -83,12 +85,14 @@ fun AppearanceSettingsScreen(
         nightTheme = nightTheme,
         holdToAppend = holdToAppend,
         tabletMode = tabletMode,
+        tvInterfaceMode = tvInterfaceMode,
         listViewMode = listViewMode,
         mainTabsPosition = mainTabsPosition,
         onThemeChange = viewModel::setTheme,
         onNightThemeChange = viewModel::setNightTheme,
         onHoldToAppendChange = viewModel::setHoldToAppend,
         onTabletModeChange = viewModel::setTabletMode,
+        onTvInterfaceModeChange = viewModel::setTvInterfaceMode,
         onListViewModeChange = viewModel::setListViewMode,
         onMainTabsPositionChange = viewModel::setMainTabsPosition,
         captionSettingsAvailable = captionSettingsAvailable,
@@ -103,12 +107,14 @@ fun AppearanceSettingsScreenContent(
     nightTheme: String = AppearancePreferences.DEFAULT_NIGHT_THEME,
     holdToAppend: Boolean = AppearancePreferences.DEFAULT_HOLD_TO_APPEND,
     tabletMode: String = AppearancePreferences.DEFAULT_TABLET_MODE,
+    tvInterfaceMode: String = AppearancePreferences.DEFAULT_TV_INTERFACE_MODE,
     listViewMode: String = AppearancePreferences.DEFAULT_LIST_VIEW_MODE,
     mainTabsPosition: Boolean = AppearancePreferences.DEFAULT_MAIN_TABS_POSITION,
     onThemeChange: (String) -> Unit = {},
     onNightThemeChange: (String) -> Unit = {},
     onHoldToAppendChange: (Boolean) -> Unit = {},
     onTabletModeChange: (String) -> Unit = {},
+    onTvInterfaceModeChange: (String) -> Unit = {},
     onListViewModeChange: (String) -> Unit = {},
     onMainTabsPositionChange: (Boolean) -> Unit = {},
     captionSettingsAvailable: Boolean = true,
@@ -133,6 +139,11 @@ fun AppearanceSettingsScreenContent(
         ListPreferenceEntry(AppearancePreferences.TABLET_MODE_AUTO, stringResource(Res.string.auto)),
         ListPreferenceEntry(AppearancePreferences.TABLET_MODE_ON, stringResource(Res.string.on)),
         ListPreferenceEntry(AppearancePreferences.TABLET_MODE_OFF, stringResource(Res.string.off))
+    )
+    val tvInterfaceModeEntries = listOf(
+        ListPreferenceEntry(AppearancePreferences.TV_INTERFACE_MODE_AUTO, stringResource(Res.string.auto)),
+        ListPreferenceEntry(AppearancePreferences.TV_INTERFACE_MODE_ON, stringResource(Res.string.on)),
+        ListPreferenceEntry(AppearancePreferences.TV_INTERFACE_MODE_OFF, stringResource(Res.string.off))
     )
     val listViewModeEntries = listOf(
         ListPreferenceEntry(AppearancePreferences.LIST_VIEW_AUTO, stringResource(Res.string.auto)),
@@ -195,6 +206,12 @@ fun AppearanceSettingsScreenContent(
                 entries = tabletModeEntries,
                 selectedValue = tabletMode,
                 onValueSelected = onTabletModeChange
+            )
+            ListPreference(
+                title = stringResource(Res.string.tv_interface_mode_title),
+                entries = tvInterfaceModeEntries,
+                selectedValue = tvInterfaceMode,
+                onValueSelected = onTvInterfaceModeChange
             )
             ListPreference(
                 title = stringResource(Res.string.list_view_mode),

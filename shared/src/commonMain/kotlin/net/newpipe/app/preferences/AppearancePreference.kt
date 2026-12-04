@@ -13,6 +13,7 @@ object AppearancePreferences {
     const val KEY_NIGHT_THEME = "night_theme"
     const val KEY_HOLD_TO_APPEND = "show_hold_to_append"
     const val KEY_TABLET_MODE = "tablet_mode"
+    const val KEY_TV_INTERFACE_MODE = "tv_interface_mode"
     const val KEY_LIST_VIEW_MODE = "list_view_mode"
     const val KEY_MAIN_TABS_POSITION = "main_tabs_position"
 
@@ -25,6 +26,10 @@ object AppearancePreferences {
     const val TABLET_MODE_ON = "on"
     const val TABLET_MODE_OFF = "off"
 
+    const val TV_INTERFACE_MODE_AUTO = "auto"
+    const val TV_INTERFACE_MODE_ON = "on"
+    const val TV_INTERFACE_MODE_OFF = "off"
+
     const val LIST_VIEW_AUTO = "auto"
     const val LIST_VIEW_LIST = "list"
     const val LIST_VIEW_GRID = "grid"
@@ -33,6 +38,7 @@ object AppearancePreferences {
     const val DEFAULT_THEME = THEME_AUTO_DEVICE
     const val DEFAULT_NIGHT_THEME = THEME_DARK
     const val DEFAULT_TABLET_MODE = TABLET_MODE_AUTO
+    const val DEFAULT_TV_INTERFACE_MODE = TV_INTERFACE_MODE_AUTO
     const val DEFAULT_LIST_VIEW_MODE = LIST_VIEW_AUTO
     const val DEFAULT_HOLD_TO_APPEND = true
     const val DEFAULT_MAIN_TABS_POSITION = false

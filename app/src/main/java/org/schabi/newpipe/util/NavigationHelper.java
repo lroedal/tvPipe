@@ -69,6 +69,7 @@ import org.schabi.newpipe.player.helper.PlayerHolder;
 import org.schabi.newpipe.player.playqueue.PlayQueue;
 import org.schabi.newpipe.player.playqueue.PlayQueueItem;
 import org.schabi.newpipe.settings.SettingsActivity;
+import org.schabi.newpipe.tv.player.TvPlayerActivity;
 import org.schabi.newpipe.util.external_communication.ShareUtils;
 
 import java.util.List;
@@ -413,6 +414,10 @@ public final class NavigationHelper {
                                                @NonNull final String title,
                                                @Nullable final PlayQueue playQueue,
                                                final boolean switchingPlayers) {
+        if (DeviceUtils.isTv(context)) {
+            TvPlayerActivity.start(context, serviceId, url, title, playQueue);
+            return;
+        }
 
         final boolean autoPlay;
         @Nullable final PlayerType playerType = PlayerHolder.getInstance().getType();
@@ -636,6 +641,10 @@ public final class NavigationHelper {
                                        @NonNull final String title,
                                        @Nullable final PlayQueue playQueue,
                                        final boolean switchingPlayers) {
+        if (DeviceUtils.isTv(context)) {
+            TvPlayerActivity.start(context, serviceId, url, title, playQueue);
+            return;
+        }
 
         final Intent intent = getStreamIntent(context, serviceId, url, title)
                 .putExtra(VideoDetailFragment.KEY_SWITCHING_PLAYERS, switchingPlayers);

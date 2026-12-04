@@ -5,12 +5,17 @@
 
 package net.newpipe.app.composable
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
@@ -24,8 +29,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewWrapper
+import androidx.compose.ui.unit.dp
 import net.newpipe.app.preview.ThemePreviewProvider
 import newpipe.shared.generated.resources.Res
 import newpipe.shared.generated.resources.cancel
@@ -54,11 +63,31 @@ fun EditTextPreference(
     enabled: Boolean = true
 ) {
     var showDialog by remember { mutableStateOf(false) }
+    var isFocused by remember { mutableStateOf(false) }
 
     ListItem(
         modifier = modifier
             .alpha(if (enabled) 1f else DISABLED_ALPHA)
+            .onFocusChanged { isFocused = it.isFocused }
+            .then(
+                if (isFocused) {
+                    Modifier.border(
+                        width = 2.dp,
+                        color = MaterialTheme.colorScheme.primary,
+                        shape = RoundedCornerShape(8.dp)
+                    )
+                } else {
+                    Modifier
+                }
+            )
             .clickable(enabled = enabled) { showDialog = true },
+        colors = ListItemDefaults.colors(
+            containerColor = if (isFocused) {
+                MaterialTheme.colorScheme.surfaceContainerHighest
+            } else {
+                Color.Unspecified
+            }
+        ),
         headlineContent = { Text(text = title) },
         supportingContent = summary?.let { text -> { Text(text = text) } }
     )
@@ -80,7 +109,12 @@ fun EditTextPreference(
                     modifier = Modifier
                         .fillMaxWidth()
                         .focusRequester(focusRequester),
-                    lineLimits = TextFieldLineLimits.SingleLine
+                    lineLimits = TextFieldLineLimits.SingleLine,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    onKeyboardAction = {
+                        onValueChange(textFieldState.text.toString())
+                        showDialog = false
+                    }
                 )
             },
             confirmButton = {

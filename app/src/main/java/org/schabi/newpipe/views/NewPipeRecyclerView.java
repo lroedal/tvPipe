@@ -204,7 +204,7 @@ public class NewPipeRecyclerView extends RecyclerView {
                 scrollBy(-100, 0);
                 break;
             case FOCUS_RIGHT:
-                if (!canScrollHorizontally(-1)) {
+                if (!canScrollHorizontally(1)) {
                     return false;
                 }
                 scrollBy(100, 0);

@@ -5,17 +5,26 @@
 
 package net.newpipe.app.composable
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarColors
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewWrapper
+import androidx.compose.ui.unit.dp
 import net.newpipe.app.BuildConfig
 import net.newpipe.app.preview.ThemePreviewProvider
 import net.newpipe.app.theme.currentServiceTopAppBarColors
@@ -48,7 +57,19 @@ fun TopAppBar(
         title = { if (title != null) Text(text = title) },
         navigationIcon = {
             if (onNavigateUp != null) {
-                IconButton(onClick = onNavigateUp) {
+                var navFocused by remember { mutableStateOf(false) }
+                IconButton(
+                    onClick = onNavigateUp,
+                    modifier = Modifier
+                        .onFocusChanged { navFocused = it.isFocused }
+                        .then(
+                            if (navFocused) {
+                                Modifier.border(2.dp, Color.White, CircleShape)
+                            } else {
+                                Modifier
+                            }
+                        )
+                ) {
                     Icon(
                         painter = navigationIcon,
                         contentDescription = stringResource(Res.string.navigate_back)

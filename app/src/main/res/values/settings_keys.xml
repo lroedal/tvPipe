@@ -1458,6 +1458,11 @@
         <item>@string/off</item>
     </string-array>
 
+    <string name="tv_interface_mode_key">tv_interface_mode</string>
+    <string name="tv_interface_mode_auto_key">auto</string>
+    <string name="tv_interface_mode_on_key">on</string>
+    <string name="tv_interface_mode_off_key">off</string>
+
     <string name="recaptcha_cookies_key">recaptcha_cookies_key</string>
 
     <string name="enable_streams_notifications">enable_streams_notifications</string>

@@ -5,16 +5,23 @@
 
 package net.newpipe.app.composable
 
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.border
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -23,7 +30,6 @@ import androidx.compose.ui.unit.dp
 import net.newpipe.app.preview.ThemePreviewProvider
 
 private const val DISABLED_ALPHA = 0.38f
-private val SWITCH_END_PADDING = 16.dp
 
 /**
  * A preference row with a trailing switch, mirroring AndroidX SwitchPreferenceCompat.
@@ -44,31 +50,47 @@ fun SwitchPreference(
     summary: String? = null,
     enabled: Boolean = true
 ) {
-    Row(
-        modifier = modifier.alpha(if (enabled) 1f else DISABLED_ALPHA),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        ListItem(
-            modifier = Modifier
-                .weight(1f)
-                .toggleable(
-                    value = checked,
-                    enabled = enabled,
-                    role = Role.Switch,
-                    onValueChange = onCheckedChange
-                ),
-            headlineContent = { Text(text = title) },
-            supportingContent = summary?.let { text -> { Text(text = text) } }
-        )
-        Switch(
-            modifier = Modifier
-                .padding(end = SWITCH_END_PADDING)
-                .clearAndSetSemantics {},
-            checked = checked,
-            onCheckedChange = onCheckedChange,
-            enabled = enabled
-        )
-    }
+    var isFocused by remember { mutableStateOf(false) }
+
+    ListItem(
+        modifier = modifier
+            .alpha(if (enabled) 1f else DISABLED_ALPHA)
+            .onFocusChanged { isFocused = it.isFocused }
+            .then(
+                if (isFocused) {
+                    Modifier.border(
+                        width = 2.dp,
+                        color = MaterialTheme.colorScheme.primary,
+                        shape = RoundedCornerShape(8.dp)
+                    )
+                } else {
+                    Modifier
+                }
+            )
+            .toggleable(
+                value = checked,
+                enabled = enabled,
+                role = Role.Switch,
+                onValueChange = onCheckedChange
+            ),
+        colors = ListItemDefaults.colors(
+            containerColor = if (isFocused) {
+                MaterialTheme.colorScheme.surfaceContainerHighest
+            } else {
+                Color.Unspecified
+            }
+        ),
+        headlineContent = { Text(text = title) },
+        supportingContent = summary?.let { text -> { Text(text = text) } },
+        trailingContent = {
+            Switch(
+                modifier = Modifier.clearAndSetSemantics {},
+                checked = checked,
+                onCheckedChange = null,
+                enabled = enabled
+            )
+        }
+    )
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)
