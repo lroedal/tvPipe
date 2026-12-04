@@ -162,6 +162,9 @@ class TvBrowseViewModel(application: Application) : AndroidViewModel(application
         observePlaylists()
         observeHistory()
         loadFeedStreams(FeedGroupEntity.GROUP_ALL_ID)
+        if (_uiState.value.selectedDestination == TvNavDestination.TRENDING) {
+            loadKioskForCurrentService(forceReload = false)
+        }
     }
 
     fun refreshPreferencesAndService() {

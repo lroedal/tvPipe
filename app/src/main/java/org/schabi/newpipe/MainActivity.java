@@ -571,6 +571,11 @@ public class MainActivity extends AppCompatActivity {
                 getString(R.string.enable_watch_history_key), true);
         drawerLayoutBinding.navigation.getMenu().findItem(ITEM_ID_HISTORY)
                 .setVisible(isHistoryEnabled);
+
+        if (DeviceUtils.isTv(this)) {
+            startActivity(new Intent(this, TvMainActivity.class));
+            finish();
+        }
     }
 
     @Override

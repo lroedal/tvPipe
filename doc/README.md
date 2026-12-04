@@ -1,6 +1,42 @@
 <p align="center"><a href="https://newpipe.net"><img src="/assets/new_pipe_icon_5.png" width="150"></a></p> 
-<h2 align="center"><b>NewPipe</b></h2>
-<h4 align="center">A libre lightweight streaming front-end for Android.</h4>
+<h2 align="center"><b>NewPipe (Android TV / Google TV Fork)</b></h2>
+<h4 align="center">An unofficial fork of <a href="https://github.com/TeamNewPipe/NewPipe">NewPipe</a> with a dedicated 10-foot Jetpack Compose for TV interface and remote-first fullscreen player.</h4>
+
+> [!NOTE]
+> **Why this fork exists:** Upstream NewPipe is designed primarily for touchscreens, which makes living-room navigation with an Android TV / Google TV remote frustrating (focus traps, drag-only tab customization, touch-oriented player controls, and virtual keyboard friction). This fork adds a dedicated 10-foot Android TV interface alongside the classic phone/tablet UI while keeping upstream core, database, and extractor code intact so upstream updates can be merged cleanly.
+>
+> This is an **unofficial personal fork** — please do **not** report issues from this fork to the upstream TeamNewPipe issue tracker.
+
+### What Is Different in This Fork
+
+- **Dedicated 10-Foot TV Browse Shell (`TvMainActivity`):**
+  - Built with Jetpack Compose for TV (`androidx.tv:tv-material`) and registered for `LEANBACK_LAUNCHER`.
+  - Zero-reflow overlay left navigation rail (`Search`, `What's New` feed, `Trending`/Kiosks, `Subscriptions`, `Playlists`, `History`, `Switch Service`, and `Settings`) with overscan-safe padding and crisp D-pad focus highlights.
+  - Full in-shell `Channel` (with subscribe toggle and tabs) and `Playlist` (Play All / Shuffle) drill-downs, plus a remote-accessible Video Action Drawer (`OK` long-press or `Menu`/`Info` key for Play Next, Enqueue, Add to Playlist, Open Channel).
+- **Remote-First Fullscreen Player (`TvPlayerActivity`):**
+  - Selecting any video immediately starts fullscreen playback (mirroring YouTube TV).
+  - Instant D-pad Left/Right accelerated seeking, OK play/pause, hardware media keys, chapter markers on the seekbar, and slide-over side sheets for **Quality, Captions, Speed, Audio tracks, Chapters, Queue, Related videos, Comments, and Video Info**.
+- **Remote-Friendly Search:**
+  - Built-in symmetric 6×6 compact TV keyboard with directly focusable search suggestions to its right (press **Right** from any row to pick a suggestion), Voice Search support, and fixed Android TV virtual keyboard Enter/Done submission and dismissal.
+- **Remote-Friendly Settings & Sidebar Customization:**
+  - Native 10-foot **TV Settings** screen inside the shell to **show/hide and ▲/▼ reorder sidebar tabs** with a remote (no drag-and-drop required), quick toggles for **Hide Shorts** and **TV Interface Mode**, and direct links into NewPipe's Compose Settings (hardened with D-pad focus rings across rows, switches, radio/checkbox dialogs, and text inputs).
+- **Shorts Blocking Preserved:**
+  - Honors NewPipe's channel tab preferences (`show_channel_tabs_shorts` / `fetch_channel_tabs_shorts`) and filters Shorts across Feed, Trending, Search, Channel, and Related surfaces via `TvShortsFilter`.
+- **Switchable TV Mode (`Auto` / `On` / `Off`):**
+  - Available in **TV Settings** and **Settings › Appearance › TV interface mode**. Classic phone/tablet `MainActivity` behavior stays untouched when not in TV mode.
+- **Tuned for Android TV / Google TV Hardware:**
+  - Downsampled Coil thumbnails, stable card heights (no focus-change layout jitter), `@Immutable` UI state, and R8-minified `continuous` builds for smooth performance on 2 GB RAM devices such as Chromecast with Google TV.
+
+### Building & Installing on Android TV / Google TV
+
+For responsive performance on TV hardware, build the R8-minified `continuous` APK (signed with the debug key and installable side-by-side with official NewPipe):
+
+```bash
+./gradlew :app:assembleContinuous
+adb install -r app/build/outputs/apk/continuous/app-continuous.apk
+```
+
+---
 
 <p align="center"><a href="https://f-droid.org/packages/org.schabi.newpipe/"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on-en.svg" alt="Get it on F-Droid" width=206/></a></p>
 

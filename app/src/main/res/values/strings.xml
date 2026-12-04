@@ -905,11 +905,6 @@
     <string name="api23_requirement_dialog_title">NewPipe is dropping support for Android 5</string>
     <string name="api23_requirement_dialog_message">Unfortunately NewPipe depends on a few libraries that dropped support for Android 5.0 and 5.1. The next NewPipe release will therefore only work on devices with Android 6 or higher, sadly. Read more in the blogpost.</string>
     <string name="api23_requirement_dialog_blogpost">Blogpost</string>
-    <string name="tv_mode_title">NewPipe TV</string>
-    <string name="tv_mode_bootstrap_subtitle">10-foot interface foundation active • Service: %1$s</string>
-    <string name="tv_mode_shorts_blocked_status">Shorts blocking: Active (Shorts hidden across TV views)</string>
-    <string name="tv_mode_shorts_allowed_status">Shorts blocking: Off (configure in Settings › Content › Channel tabs)</string>
-    <string name="tv_mode_open_classic_browse">Open Classic Browse</string>
     <string name="tv_player_buffering">Loading…</string>
     <string name="tv_player_previous">Previous</string>
     <string name="tv_player_next">Next</string>
